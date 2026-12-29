@@ -1,0 +1,21 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      APP_URL: https://script.google.com/macros/s/AKfycbyzfSMBtlS5N0cj14cbXp9pH01Jg0rV4xvYs1lPkZCrB01I3fO2RjrtL4zqrS11EdQqKA/exec
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: unzip AbsensiBDB-APK.zip && cd AbsensiBDB && gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AbsensiBDB-apk
+          path: AbsensiBDB/app/build/outputs/apk/debug/*.apk
